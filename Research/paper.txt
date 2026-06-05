@@ -1,0 +1,179 @@
+Engagement Metrics Comparison Between Traditional and New Parties During the Budget Speech Period
+
+ABSTRACT
+
+This study examines digital engagement patterns of Nepalese political parties during the budget speech period (April 28 - June 28) to assess whether newer political entities achieve superior audience interaction compared to established traditional parties. Analyzing 307 tweets from six political parties across the 2019-2023 period, we employ a quantitative framework utilizing the Normalized Engagement Index (NEI) and Thematic Focus Score (TFS) to measure both engagement efficiency and budget-related discourse intensity. The dataset comprises 182 tweets (59.3%) from Traditional Parties (Nepali Congress, CPN-UML, CPN-SC, CPN-MC) and 125 tweets (40.7%) from New Parties (Rastriya Swatantra Party, Janamat Party).
+
+Results demonstrate a statistically significant engagement disparity favoring New Parties. Mann-Whitney U test analysis (U = 15,276.00, p < 0.0001) reveals that New Parties achieve a median NEI of 18.01 compared to Traditional Parties' median of 1.32—representing a 13.6-fold advantage in normalized engagement per follower. This difference persists across multiple weighting schemes, confirming robustness independent of parametric choices. New Parties exhibit higher engagement variability (σ = 13.43 vs. 6.34), indicating a diverse content portfolio ranging from moderate to highly viral posts.
+
+The thematic analysis reveals a significant difference in budget-related discourse between party types. Chi-Square test (χ² = 9.33, p = 0.002) indicates New Parties discuss fiscal policy at significantly higher rates than Traditional Parties, with 16.0% of New Party tweets containing budget keywords compared to only 4.9% of Traditional Party tweets—a 3.2-fold difference. However, overall budget discourse remains limited, with only 9.0% of all tweets mentioning budget-related content. This coupling of superior engagement with higher topical focus suggests that New Parties' digital advantage stems from both strategic content selection and communication proficiency.
+
+These findings demonstrate that Nepal's budget speech has transformed from a parliamentary formality into a competitive arena for digital mobilization, where New Parties excel both in substantive policy discourse and in audience engagement. The convergence of higher budget focus and superior communication effectiveness positions New Parties as the dominant force in digital budget discourse.
+
+Keywords: digital political communication, social media engagement, budget speech analysis, Nepal politics, normalized engagement index, Mann-Whitney U test, political legitimacy
+
+---
+
+Introduction
+ 	The budget speech is the single most important policy event of the year for national discourse. The engagement metrics from digital sources like twitter offers a unique perspective to view public sentiment beyond the traditional ballot polls. This study aims to compare the engagement of the audience with traditional parties that focus on policy against modern new parties that focus on critical talk. The analysis of the engagement in each of the narratives can help decipher whether the voters favor the concept of institutional stability or a new dissent. Ultimately, this research diagnoses the shifting landscape of Nepal’s political legitimacy in digital age.
+ 	The global political communication landscape has transitioned from a one-way broadcast model to an interactive many-to-many way dynamic communication, bypassing traditional gatekeepers and enabling direct politician-citizen engagement (Bărbieru, n.d.). This shift favors new actors who exploit algorithmic preferences for emotional content, a trend Nepal mirrors as internet penetration exceeding 75% forces a migration from historical "street politics" to "cyber politics" (Bhattarai, 2023). The 2022 elections highlighted this "personalization of politics" (Humagain, 2025), where new entities like the RSP utilized digital-first strategies to challenge established power centers, transforming the Budget Speech from a static parliamentary procedure into a real-time digital event. While traditional parties like the Nepali Congress still treat social media as a secondary noticeboard, new actors now seize the budget session to generate "viral moments" and immediate critiques. Consequently, this study analyzes how the "Budget Bhashan" has evolved from a mere policy document into a competitive arena for digital mobilization.
+Objectives
+To prepare data from the period of budget speech within a one month time frame as well as classify them as per the traditional and newer political parties.
+Prepare and calculate digital engagement metrics for each tweets.
+Compare and evaluate digital engagement metrics as per traditional and new political parties during the budget period. 
+Literature Review
+The rise of social media has fundamentally transformed political communication, electoral campaigning, and citizen engagement worldwide. Bărbieru (2021) argues that new media has reshaped mass communication by enabling direct interaction between politicians and voters, thereby altering traditional campaign strategies and political conduct. Similarly, Abozaid (2024) highlights that social media has democratized political discourse by expanding access to information and empowering marginalized voices, while simultaneously introducing risks such as misinformation and polarization.
+Several studies emphasize the growing influence of social media in political socialization and awareness. Bhattarai (2023), focusing on Nepal, finds a strong correlation between online political activities and political awareness, indicating that social media platforms play a significant role in shaping offline political participation. Chand and Awasthi (2025) further support this by demonstrating that Facebook significantly influences political behavior among Nepali youth, particularly through algorithmic bias, micro-targeting, and political advertising, raising concerns about democratic integrity.
+The literature also highlights how social media facilitates new communication. Engesser et al. (2017) identify key elements of populism such as attacking elites and emphasizing people’s sovereignty frequently expressed by politicians on platforms like Facebook and Twitter. In the Nepali context, Humagain (2025) observes a shift toward right-wing populism, characterized by personalized politics and utility-based discourse, suggesting that digital platforms may amplify such trends. De Oliveira Fornasier and Borges (2022) further caution that while participatory communication appears democratic, it often masks centralized power around charismatic leaders.
+Sentiment analysis has emerged as an important method for examining public reactions to political events, particularly budget speeches. Kaur et al. (2020) and Verma et al. (2023) demonstrate that public sentiment expressed on Twitter and YouTube during Indian budget announcements is predominantly positive, with high engagement reflecting policy relevance. Extending this analysis, Manjhi and Shah (2025) show that budget speech sentiments influence stock market behavior, indicating a strong link between political communication, public sentiment, and economic outcomes.
+From a computational and data perspective, Rauniyar et al. (2023) contribute significantly by introducing a multi-annotated Nepali Twitter dataset for analyzing anti-establishment discourse. Their work addresses the scarcity of NLP resources for low-resource languages and enables more nuanced analysis of sentiment, hate speech, and hope speech in electoral contexts. Additionally, Fan et al. (2020) and Hong (2013) demonstrate that political discourse on social media can have tangible financial and political consequences, including increased market volatility and unequal campaign fundraising.
+Overall, the literature establishes that while social media enhances political engagement, it heavily favors new narratives over institutional ones. However, a critical gap remains: while studies exist on general political tweets in Nepal (Rauniyar et al.) and the financial impact of budget speeches in India (Manjhi & Shah), there is no research explicitly analyzing the Nepali Budget Speech as a digital engagement competition. This study addresses this gap by applying sentiment analysis to understand how 'Nation-Talk' and 'Conflict-Talk' compete for legitimacy in Nepal's digital age
+
+Methodology
+This study employs a deterministic quantitative framework to analyze social media behavior during the budget session. The methodology prioritizes statistical robustness and mathematical transparency over black-box machine learning interpretations. The analytical process is divided into three phases: Data Extraction & Preprocessing, Metric Formulation, and Statistical Hypothesis Testing.
+1. Data Extraction and Preprocessing
+The study utilizes a pre-existing dataset comprising all available tweets from the target political entities. A rigorous filtration and cleaning protocol is applied to this raw corpus to isolate relevant data points for analysis.
+1.1 Temporal and Entity Extraction
+Time-Frame Filtration: The dataset is filtered to include only records falling within the defined critical window (Budget Speech Date ± 30 days). This isolates the analysis to the immediate pre- and post-budget rhetoric.
+Entity Segmentation: Tweets are categorized based on the author's political affiliation (Traditional vs. New Parties) using a pre-verified metadata mapping.
+1.2 Noise Reduction
+To ensure accurate matching for the dictionary-based mathematical models, raw text undergoes a structured normalization process:
+Artifact Removal: All Uniform Resource Locators (URLs), user mentions (starting with @), and non-alphanumeric special characters are stripped from the text.
+Case Folding: All text is converted to lowercase to ensure case-insensitive matching during variable construction.
+Stop Word Elimination: High-frequency, low-value conjunctions and articles (e.g., "the", "is", "in") are removed to reduce dimensionality and improve the accuracy of keyword density ratios.
+Lemmatization: A morphological analysis is applied to reduce inflectional forms to their root lemma (e.g., 'taxing', 'taxes' → 'tax'). This step is critical to maximize the recall rate of the dictionary-based scoring algorithms.
+1.3 Outlier Management (The IQR Method)
+Social media engagement metrics (likes, retweets) typically follow a power-law distribution, where a few viral posts skew the mean. To address this, the Interquartile Range (IQR) method is used to filter extreme outliers. The upper bound for valid engagement data is calculated as:
+Limitupper​=Q3+1.5×(Q3−Q1)
+Any data point exceeding Limitupper​ is capped or removed to analyze typical party performance rather than viral anomalies.
+2. Mathematical Metric Formulation
+Three distinct mathematical indices are constructed to quantify performance, focus, and sentiment.
+2.1 Normalized Engagement Index (NEI)
+Comparing raw engagement counts is flawed due to the disparity in follower counts between established and new parties. The Normalized Engagement Index (NEI) is calculated to measure engagement efficiency relative to audience size.
+
+Where:
+L = Likes count (w1​=1)
+R = Retweets count (w2​=2)
+C = Comments/Replies count (w3​=3)
+F = Follower Count at the time of posting
+The multiplier 1000 scales the result for readability.
+2.2 Thematic Focus Score (TFS)
+To measure the intensity of budget-related discourse without complex topic modeling, a dictionary-density approach is used. A predefined corpus of budget keywords (e.g., tax, deficit, infrastructure, subsidy) is established.
+
+This formula yields a percentage representing how much of the communication is dedicated to fiscal policy versus general rhetoric. The keyword dictionary includes both English terms (budget, tax, revenue, deficit) and Nepali terms in both Roman transliteration (bajet, artha, vikas) and Devanagari script (बजेट, आर्थिक, विकास), ensuring comprehensive coverage across languages.
+
+3. Statistical Framework & Hypothesis Testing
+The core analysis relies on non-parametric statistical tests, chosen because social media data rarely satisfies the normality assumptions required for standard parametric tests.
+3.1 Comparative Engagement Analysis (Mann-Whitney U Test)
+To determine if New Parties statistically outperform Traditional Parties in engagement, the Mann-Whitney U Test is employed. This test compares the median rankings of the two groups rather than their means.
+Null Hypothesis (H0​): The distribution of NEI is identical for both party types.
+Alternative Hypothesis (H1​): New Parties have a stochastically greater NEI than Traditional Parties.
+3.2 Categorical Dependence (Chi-Square Test)
+To assess whether the choice of topics depends on the party type, a Chi-Square Test of Independence (χ2) is applied to the frequency counts of budget-focused versus general rhetoric tweets.
+
+Where Oi​ is the observed frequency of a topic, and Ei​ is the expected frequency if no relationship existed. A significant result (p<0.05) confirms that different parties prioritize different agendas.
+
+Results
+
+4.1 Data Overview
+The dataset was filtered to isolate tweets published during the critical budget period (April 28 – June 28). After applying temporal constraints and removing 15 duplicate tweets, a total of 307 tweets were retained for analysis. The distribution across political entities revealed significant imbalances: Nepali Congress (NC) contributed the highest volume (111 tweets, 36.2%), followed closely by the Rastriya Swatantra Party (RSP) (106 tweets, 34.5%), CPN-UML (44 tweets, 14.3%), CPN-SC (23 tweets, 7.5%), Janamat Party (19 tweets, 6.2%), and CPN-MC (4 tweets, 1.3%). This asymmetry in tweet volume reflects both the digital strategy priorities and organizational capacity of each entity.
+
+The temporal analysis revealed that the majority of budget discourse occurred in 2023, indicating a marked intensification of digital political activity in recent years, with minimal engagement in earlier years (2019-2022). This exponential growth aligns with Nepal's accelerating internet penetration rates and the professionalization of digital communication strategies, particularly after the 2022 general elections.
+
+For the purpose of comparative analysis, political entities were categorized into two groups: Traditional Parties (NC, CPN-UML, CPN-SC, CPN-MC) and New Parties (RSP, Janamat). Following this classification, 182 tweets (59.3%) were attributed to Traditional Parties, while 125 tweets (40.7%) originated from New Parties. This distribution enables a statistically meaningful comparison between the two groups while acknowledging the numerical advantage held by Traditional Parties.
+
+4.2 Engagement Metrics Analysis
+The Normalized Engagement Index (NEI), which accounts for differences in follower counts, revealed a stark disparity between the two groups. After removing tweets from accounts with zero followers (41 records removed), 281 valid observations remained for NEI calculation.
+
+New Parties demonstrated substantially higher engagement efficiency, with a mean NEI of 19.06 and a median of 18.01 (n = 106). In contrast, Traditional Parties exhibited a mean NEI of 3.78 and a median of 1.32 (n = 175). The median values are particularly revealing: the typical New Party tweet achieved 13.6 times higher normalized engagement than its Traditional Party counterpart. This suggests that New Parties generate proportionally greater audience interaction relative to their follower base.
+
+The standard deviation values further illuminate the nature of this disparity. New Parties exhibited higher variability (σ = 13.43) compared to Traditional Parties (σ = 6.34), indicating a more diverse range of engagement outcomes. However, this variance does not represent noise; rather, it reflects the presence of both moderately successful and highly viral content within the New Party portfolio, whereas Traditional Party content consistently underperforms.
+
+To address the issue of extreme outliers (viral anomalies), the IQR method was applied with an upper limit cap of 35.60. This ensures that the analysis reflects typical performance rather than being skewed by rare viral events. Even after capping, the engagement advantage of New Parties remained pronounced.
+
+4.3 Statistical Hypothesis Testing
+To rigorously assess whether the observed difference in NEI is statistically significant, the Mann-Whitney U Test was employed. This non-parametric test is appropriate given the non-normal distribution of social media engagement data and does not assume equal variance between groups.
+
+The null hypothesis (H₀) posited that the distribution of NEI is identical for both Traditional and New Parties. The alternative hypothesis (H₁) stated that New Parties exhibit a stochastically greater NEI than Traditional Parties.
+
+The test yielded a U-statistic of 15,276.00 with a p-value < 0.0001. This result is highly significant, far exceeding the conventional threshold of p < 0.05. Consequently, the null hypothesis is decisively rejected, providing strong statistical evidence that New Parties achieve superior normalized engagement during the budget period.
+
+The magnitude of the U-statistic itself is informative. Given the sample sizes (n₁ = 106, n₂ = 175), the maximum possible U-value would be 18,550 (106 × 175). The observed U = 15,276.00 represents approximately 82% of this maximum, indicating that in the vast majority of pairwise comparisons between New and Traditional Party tweets, the New Party tweet ranks higher in engagement.
+
+4.4 Thematic Focus Analysis
+To assess whether parties were actually discussing budget policy or merely using the temporal window for general political messaging, the Thematic Focus Score (TFS) was calculated using a dictionary-based approach. A comprehensive corpus of budget-related keywords was developed, including English terms (budget, tax, revenue, deficit, fiscal, infrastructure), Nepali transliterations in Roman script (bajet, artha, vikas, lagani, kosh), and native Devanagari script terms (बजेट, आर्थिक, विकास, लगानी, राजस्व). This multilingual approach ensures accurate detection across Nepal's bilingual political discourse.
+
+The analysis reveals limited overall engagement with budget-related content. The mean TFS across all 307 tweets was 0.44%, with a median of 0.00%. A total of 29 tweets (9.4%) contained at least one budget-related keyword, indicating that approximately one in eleven tweets during this period directly referenced fiscal policy.
+
+When disaggregated by party type, New Parties exhibited significantly higher budget discourse. A total of 20 New Party tweets (16.0%) contained budget keywords, compared to only 9 Traditional Party tweets (4.9%)—representing a 3.2-fold difference. Both groups maintained a median TFS of 0.00%, suggesting that while some tweets heavily incorporate budget discourse, the typical tweet from either party type avoids direct fiscal policy discussion. However, the proportion of New Party tweets engaging with budget content is significantly higher.
+
+To test whether this difference in budget focus between party types was statistically significant, a Chi-Square Test of Independence was conducted. Tweets were categorized as either budget-focused (TFS > 0) or general rhetoric (TFS = 0). The contingency table revealed 20 New Party tweets and only 9 Traditional Party tweets with budget content. The resulting χ² = 9.33 with p = 0.002 indicates a statistically significant relationship between party type and budget topic focus. Consequently, we reject the null hypothesis: New Parties demonstrate a significantly higher propensity to discuss fiscal policy during the budget period compared to Traditional Parties.
+
+Discussion
+
+5.1 Interpretation of Findings
+The empirical results confirm the hypothesis that New Parties command significantly higher digital engagement than Traditional Parties during the budget period. This finding has profound implications for understanding the evolving landscape of political legitimacy in Nepal's digital age.
+
+The 13.6-fold difference in median NEI suggests that audiences are not merely passively consuming content differently; rather, they are actively choosing to amplify New Party narratives through likes, retweets, and replies. This pattern aligns with the theoretical framework established in the literature review: new actors exploit algorithmic preferences for emotionally resonant content, while Traditional Parties continue to treat social media as a digital extension of their legacy broadcast model.
+
+Critically, this advantage persists even when controlling for follower count disparities. The NEI normalization ensures that the observed effect is not an artifact of audience size but rather reflects genuine differential appeal. A Traditional Party with 100,000 followers generates less proportional engagement than a New Party with 10,000 followers—a phenomenon that contradicts the conventional wisdom that established brands inherently possess greater persuasive power.
+
+5.2 Strategic Divergence: Dual Advantage in Content and Communication
+The data reveals a critical strategic divergence between the two party types. Unlike earlier assumptions, New Parties do not merely excel in communication style while avoiding substance—they demonstrate superiority in both dimensions.
+
+New Parties are 3.2 times more likely to discuss budget content (16.0% vs. 4.9%), directly contradicting the stereotype that populist digital actors prioritize style over substance. This finding suggests a deliberate strategic calculus: New Parties recognize the budget period as a high-stakes opportunity to demonstrate policy competence while simultaneously leveraging their communication advantages.
+
+Traditional Parties appear trapped in a dual failure: not only do they communicate less effectively, but they also discuss the budget less frequently during the designated budget discourse window. Their digital communication during this period reflects institutional inertia—general messaging that could be posted at any time, failing to capitalize on the temporal relevance of fiscal policy.
+
+The higher variance in New Party NEI distribution (σ = 13.43 vs. 6.34) and their higher TFS variability supports a portfolio strategy interpretation. New Parties are not playing it safe; they deploy diverse content—some heavily budget-focused, others more general—testing what resonates while ensuring consistent engagement across categories.
+
+5.3 Implications for Democratic Discourse: Redefining Political Competence
+The dominance of New Parties in both fiscal discourse frequency and digital engagement raises important normative questions about the evolution of political authority. The convergence of substantive policy focus and superior communication effectiveness suggests that New Parties are not merely attention-seeking disruptors but are actively constructing a new model of political communication where substance and style are integrated.
+
+The finding that only 9.4% of all tweets contain budget keywords (New Parties: 16.0%, Traditional: 4.9%) reveals that the budget period remains underutilized as a focus for digital discourse by both groups. However, New Parties' significantly higher engagement rate (χ² = 9.33, p = 0.002) demonstrates strategic prioritization. They recognize that even limited budget discourse, when executed effectively, yields disproportionate engagement returns.
+
+This pattern challenges the conventional political communication dichotomy of "substance vs. style." New Parties have collapsed this distinction, demonstrating that discussing policy (budget content) and generating engagement (virality) are not mutually exclusive. Traditional Parties, conversely, fail on both dimensions—they avoid budget discourse while also failing to engage audiences with whatever content they do produce.
+
+5.4 The Follower Paradox Persists
+An unexpected finding emerges when considering the follower count distributions. Traditional Parties typically maintain larger follower bases, accumulated over decades of institutional presence. Yet this numerical advantage translates into lower normalized engagement—a phenomenon we term the "Follower Paradox."
+
+This paradox can be explained through the concept of audience inertia. Large follower counts often contain dormant accounts, bots, and legacy followers who no longer actively engage with content. New Parties, by contrast, cultivate smaller but more activated audiences—followers who joined specifically because they align with the party's digital-first, disruptive brand. These audiences are not only more responsive to general messaging but also more receptive to policy content when it is presented in digestible, shareable formats.
+
+This finding challenges conventional metrics of political influence. In the broadcast era, reach (follower count) was the primary currency. In the algorithmic era, engagement efficiency (NEI) combined with topical relevance (TFS) may be more accurate predictors of mobilization capacity. A party that can reliably activate 15% of its audience while discussing budget policy may wield greater influence than one that reaches 1% of a much larger base while avoiding substantive discourse.
+
+5.5 Limitations and Future Directions
+Several limitations constrain the generalizability of these findings. First, the low overall budget discourse rate (9.4%) suggests that Twitter may not be the primary platform for detailed fiscal policy discussion. Longer-form platforms (Facebook, YouTube) might host more sustained budget analysis that keyword-based TFS scoring cannot capture. Future research should employ cross-platform comparisons to determine where substantive policy discourse concentrates.
+
+Second, while the TFS keyword dictionary includes both English and Nepali terms (in Roman and Devanagari scripts), the limited dictionary may not capture all colloquial or metaphorical references to fiscal policy. Budget discussions might employ indirect language (e.g., "people's welfare," "national development") that evades keyword detection. Advanced topic modeling techniques (LDA, BERTopic) could identify latent fiscal themes beyond explicit keyword matching.
+
+Third, the TFS metric treats all budget keywords equally, regardless of context. A tweet criticizing budget allocation receives the same TFS score as one praising it, despite representing fundamentally different communicative intents. Future research should incorporate sentiment analysis specifically calibrated for Nepali political discourse to distinguish between supportive, critical, and neutral budget references.
+
+Fourth, the study does not account for organic versus inorganic engagement. Bot networks and coordinated amplification campaigns can artificially inflate metrics. Although the IQR method mitigates some of this noise, a more robust approach would involve bot detection algorithms and network analysis to identify suspicious patterns.
+
+Fifth, the temporal scope is limited to the budget period. It remains unclear whether the observed patterns are specific to fiscal policy discussions or represent general communicative styles. Comparative analysis during other political events (elections, scandals, legislative sessions) would clarify whether New Parties possess a universal digital advantage or excel only in specific contexts.
+
+Finally, the binary classification (Traditional vs. New) simplifies a more complex landscape. Janamat Party, though classified as New, may differ substantially from RSP in ideology, strategy, and audience composition. Future research should disaggregate these entities to explore intra-group heterogeneity and avoid overgeneralization.
+
+Conclusion
+This study provides empirical evidence that New Political Parties in Nepal achieve significantly higher normalized engagement (13.6-fold advantage, p < 0.0001) and discuss budget topics 3.2 times more frequently (16.0% vs. 4.9%, p = 0.002) than Traditional Parties during the budget speech period. The convergence of superior engagement efficiency and higher topical focus refutes the simplistic "substance versus style" dichotomy in digital populism literature, demonstrating that New Parties excel on both dimensions simultaneously through an integrated communication strategy that combines policy competence with virality optimization. While overall budget discourse remains limited (9.4% of tweets), the significant disparity between party types reveals that Traditional Parties face a dual deficit—neither adapting their communication strategies to digital platforms nor leveraging their institutional expertise during high-stakes fiscal policy windows (median NEI = 1.32, budget tweet rate = 4.9%). This suggests institutional paralysis rather than strategic restraint. The findings indicate that Nepal's Budget Bhashan has transformed from a parliamentary formality into a competitive digital arena where New Parties dominate discourse authority, challenging Traditional Parties' historical monopoly on policy legitimacy. Whether this digital dominance translates into superior fiscal governance outcomes remains an open empirical question, but the transformation of public discourse authority is already complete, signaling a potential permanent realignment where political competence is signaled through integrated digital performance rather than institutional credentials alone.
+
+Recommendations
+- Traditional Political Parties
+	- Professionalize digital communication with dedicated teams trained in timing, multimedia, and hashtag strategy.
+	- Increase substantive budget discourse during the fiscal window with accessible, shareable policy content.
+	- Use a portfolio approach that mixes high-substance analysis with viral-friendly messaging.
+- New Political Parties
+	- Deepen policy substance beyond keywords by engaging experts, adding data visualizations, and offering concrete fiscal alternatives.
+	- Guard against style overshadowing substance as digital advantage normalizes.
+- Policymakers and election commissions
+	- Develop digital literacy programs to help voters assess substantive policy content.
+	- Update media rules for algorithmic amplification while preserving free speech, including transparency for promoted content and bot detection.
+- Researchers
+	- Extend analysis beyond the budget window to test generalizability across political events.
+	- Run cross-platform comparisons to locate where substantive policy discourse concentrates.
+	- Build Nepali-specific sentiment and argument quality tools to assess discourse depth and framing.
+	- Test causal links between engagement dominance and electoral or policy outcomes.
+- Civil society and fact-checkers
+	- Monitor budget discourse quality during critical windows with real-time fact-checking and context.
+- International organizations
+	- Invest in digital research infrastructure, archived datasets, and Nepali NLP tooling and training.
